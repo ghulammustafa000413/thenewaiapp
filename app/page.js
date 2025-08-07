@@ -25,10 +25,15 @@ export default function Home() {
   }, [user])
   
 const checkUser = async () => {
+  console.log("Creating user with:", {
+    email: user?.primaryEmailAddress.emailAddress,
+    imageUrl: user?.imageUrl || "",
+    userName: user?.fullName || "Anonymous",
+  });
   const result = await createUser({
     email: user?.primaryEmailAddress.emailAddress,
     imageUrl: user?.imageUrl || "",
-    userName: user?.fullName || "Anonymous", // fallback name
+    userName: user?.fullName || "Anonymous",
   });
   console.log(result);
 };

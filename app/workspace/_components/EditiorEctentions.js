@@ -18,17 +18,23 @@ function EditiorEctentions({ editor, notes }) {
     const saveNotes = useMutation(api.notes.AddNotes)
     const { user } = useUser();
 
+    // console.log(SearchAI);
+    
 
 
 
-        const handleDownloadPDF = () => {
-        if (!editor) return;
-        const doc = new jsPDF();
-        // Get plain text from editor
-        const text = editor.getText();
-        doc.text(text, 10, 10);
-        doc.save('notes.pdf');
-    };
+
+const handleDownloadPDF = () => {
+    if (!editor) return;
+    const doc = new jsPDF();
+    const text = editor.getText();
+
+    // Split text into lines for better formatting
+    const lines = doc.splitTextToSize(text, 180); // 180 is page width
+    doc.text(lines, 10, 10);
+
+    doc.save('notes.pdf');
+};
 
     const onAiClick = async () => {
         toast("AI is getting your answer please wait few seconds...")
@@ -48,10 +54,18 @@ function EditiorEctentions({ editor, notes }) {
             query: queryText,
             fileId: fileId
         })
+        // console.log(queryText + "" + fileId);
+        
+
+        // console.log(result);
+        
 
         // console.log("Unformated Result : ", result);
 
         const UnformattedAnswer = JSON.parse(result);
+
+        // console.log("jkhbshe kfsegrfgsjhrzudfca", UnformattedAnswer);
+         
         let AllUnformatedAns = '';
         UnformattedAnswer && UnformattedAnswer.forEach(item => {
             AllUnformatedAns = AllUnformatedAns + item.pageContent
